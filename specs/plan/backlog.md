@@ -6,18 +6,18 @@ Formato: `T-<milestone>.<n>`. **Dep.** = tarefas que precisam estar concluídas 
 
 | ID | Tarefa | Specs | Dep. | Status |
 |---|---|---|---|---|
-| T-0.1 | `git init`, `.gitignore`, `.editorconfig`, `.gitattributes`, README inicial, LICENSE, estrutura de pastas do monorepo | 04-architecture | — | ⏳ |
-| T-0.2 | Solução .NET 10: host `Nexora.Api`, `BuildingBlocks`, projetos de módulo vazios, `Directory.Build.props` (nullable, analyzers, warnings como erro), `Directory.Packages.props` (versões centralizadas) | 04, ADR-001 | T-0.1 | ⏳ |
-| T-0.3 | Projetos de teste e `Nexora.TestKit`: unit, integração (Testcontainers Postgres + Respawn + WebApplicationFactory), arquitetura (NetArchTest) com uma regra real de fronteira | 14-testing, NFR-MNT-01 | T-0.2 | ⏳ |
-| T-0.4 | Docker Compose: Postgres 18, Mailpit, Aspire Dashboard, perfil opcional `oidc-mock`; `.env.example`; roles `nexora_owner`/`nexora_app`/`nexora_system` criados no init | 15-deployment, 05-data-model | T-0.1 | ⏳ |
-| T-0.5 | EF Core + Npgsql, um DbContext por módulo + `MigrationsDbContext` agregado em `Nexora.Migrations`, primeira migration (`infra.outbox_messages`), bundle de migrations, comando de seed vazio idempotente | 05, NFR-MIG-01/02/05 | T-0.2, T-0.4 | ⏳ |
-| T-0.6 | Pipeline HTTP base: ProblemDetails + catálogo de códigos, headers de segurança, forwarded headers restritos, OpenAPI nativo + Scalar (somente Development), health checks `live`/`ready` | 12-api-contracts, OBS-002, NFR-SEC-08 | T-0.5 | ⏳ |
-| T-0.7 | OpenTelemetry: traces, métricas, logs JSON correlacionados → OTLP (Aspire Dashboard); redator de dados sensíveis com teste | OBS-001, OBS-003 | T-0.6 | ⏳ |
-| T-0.8 | Frontend: Vite + React + TS estrito, HTTPS dev com proxy `/api`, Tailwind v4 + shadcn/ui, TanStack Router + Query, RHF + Zod, ESLint + Prettier, Vitest + RTL + MSW + axe, app shell vazio acessível | 17-ui-ux, ADR-006, D-004/D-005 | T-0.1 | ⏳ |
-| T-0.9 | Geração do cliente TS a partir do OpenAPI (openapi-typescript + openapi-fetch) e verificação de divergência | ADR-010, NFR-MNT-04 | T-0.6, T-0.8 | ⏳ |
-| T-0.10 | Playwright: projeto E2E contra o ambiente local, com um smoke test (`/health` + página inicial) | 14-testing | T-0.8 | ⏳ |
-| T-0.11 | GitHub Actions: build, format/lint, testes backend (com Postgres via Testcontainers), testes frontend, migrations do zero + "sem mudanças pendentes", contrato TS, E2E smoke, audit de dependências, secret scanning, relatório de testes ignorados | 14, 15, NFR-MNT-02/03, NFR-SEC-09/10 | T-0.3, T-0.5, T-0.9, T-0.10 | ⏳ |
-| T-0.12 | Outbox: worker com retry exponencial, dead-letter, propagação de trace; adaptador SMTP (Mailpit) e templates de e-mail pt-BR | ADR-007, NFR-AVL-02/03 | T-0.5, T-0.7 | ⏳ |
+| T-0.1 | `git init`, `.gitignore`, `.editorconfig`, `.gitattributes`, README inicial, LICENSE, estrutura de pastas do monorepo | 04-architecture | — | ✅ (sem LICENSE: aguarda Q8) |
+| T-0.2 | Solução .NET 10: host `Nexora.Api`, `BuildingBlocks`, projetos de módulo vazios, `Directory.Build.props` (nullable, analyzers, warnings como erro), `Directory.Packages.props` (versões centralizadas) | 04, ADR-001 | T-0.1 | ✅ |
+| T-0.3 | Projetos de teste e `Nexora.TestKit`: unit, integração (Testcontainers Postgres + Respawn + WebApplicationFactory), arquitetura (NetArchTest) com uma regra real de fronteira | 14-testing, NFR-MNT-01 | T-0.2 | ✅ |
+| T-0.4 | Docker Compose: Postgres 18, Mailpit, Aspire Dashboard, perfil opcional `oidc-mock`; `.env.example`; roles `nexora_owner`/`nexora_app`/`nexora_system` criados no init | 15-deployment, 05-data-model | T-0.1 | ✅ |
+| T-0.5 | EF Core + Npgsql, um DbContext por módulo + `MigrationsDbContext` agregado em `Nexora.Migrations`, primeira migration (`infra.outbox_messages`), bundle de migrations, comando de seed vazio idempotente | 05, NFR-MIG-01/02/05 | T-0.2, T-0.4 | ✅ |
+| T-0.6 | Pipeline HTTP base: ProblemDetails + catálogo de códigos, headers de segurança, forwarded headers restritos, OpenAPI nativo + Scalar (somente Development), health checks `live`/`ready` | 12-api-contracts, OBS-002, NFR-SEC-08 | T-0.5 | ✅ |
+| T-0.7 | OpenTelemetry: traces, métricas, logs JSON correlacionados → OTLP (Aspire Dashboard); redator de dados sensíveis com teste | OBS-001, OBS-003 | T-0.6 | ✅ |
+| T-0.8 | Frontend: Vite + React + TS estrito, HTTPS dev com proxy `/api`, Tailwind v4 + shadcn/ui, TanStack Router + Query, RHF + Zod, ESLint + Prettier, Vitest + RTL + MSW + axe, app shell vazio acessível | 17-ui-ux, ADR-006, D-004/D-005 | T-0.1 | ✅ |
+| T-0.9 | Geração do cliente TS a partir do OpenAPI (openapi-typescript + openapi-fetch) e verificação de divergência | ADR-010, NFR-MNT-04 | T-0.6, T-0.8 | ✅ |
+| T-0.10 | Playwright: projeto E2E contra o ambiente local, com um smoke test (`/health` + página inicial) | 14-testing | T-0.8 | ✅ |
+| T-0.11 | GitHub Actions: build, format/lint, testes backend (com Postgres via Testcontainers), testes frontend, migrations do zero + "sem mudanças pendentes", contrato TS, E2E smoke, audit de dependências, secret scanning, relatório de testes ignorados | 14, 15, NFR-MNT-02/03, NFR-SEC-09/10 | T-0.3, T-0.5, T-0.9, T-0.10 | ✅ |
+| T-0.12 | Outbox: worker com retry exponencial, dead-letter, propagação de trace; adaptador SMTP (Mailpit) e templates de e-mail pt-BR | ADR-007, NFR-AVL-02/03 | T-0.5, T-0.7 | 🚧 worker, retry, dead-letter, trace e SMTP prontos; templates pt-BR entram com o primeiro e-mail (T-1.5) |
 
 ## M1 — Identidade básica
 

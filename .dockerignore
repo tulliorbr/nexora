@@ -1,0 +1,11 @@
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/TestResults
+artifacts
+infra/.env
+infra/certs
+.git
+frontend/playwright-report
+frontend/test-results

@@ -43,7 +43,7 @@ Legenda: 📝 spec em revisão · ✔️ spec aprovada · 🚧 em implementaçã
 | RF-27 | PRIV-003 | 10 | T-10.3 | — | — | 📝 |
 | — (inventário) | PRIV-001 | 4 | T-10.1 | — | — | 📝 |
 | RF-28 | OBS-001 | 10 | T-0.7, T-2.5 | — | — | 📝 |
-| RF-28 | OBS-002 | 6 | T-0.6 | — | — | 📝 |
+| RF-28 | OBS-002 | 6 | T-0.6 | `Nexora.Api/Health/*`, `Hosting/Pipeline.cs` | `HostingTests` | 🚧 |
 | NFR-OBS-04 | OBS-003 | 6 | T-0.7 | — | — | 📝 |
 
 ## 2. Specs transversais
@@ -85,3 +85,20 @@ Legenda: 📝 spec em revisão · ✔️ spec aprovada · 🚧 em implementaçã
 | S6 — Convite expirado, cancelado ou já utilizado | MEM-002 | T-4.2 |
 | S7 — Remoção do último proprietário | MEM-004, MEM-005, PRIV-003.AC-01/08 | T-4.4, T-4.5, T-10.3 |
 | S8 — Webhook inválido ou duplicado | BIL-003.AC-02/03/04/09 | T-8.3 |
+
+## Fundação (M0) — implementação e testes
+
+Status 🚧 até a spec ser aprovada e o pipeline rodar verde no GitHub (o CI ainda não executou: não há remoto).
+
+| Item | Implementação | Teste(s) |
+|---|---|---|
+| ProblemDetails + `code` + `traceId` (API-000) | `BuildingBlocks/Http/ProblemDetailsMapping.cs` | `ProblemDetailsMappingTests`, `HostingTests`, E2E `smoke.spec.ts` |
+| Headers de segurança (NFR-SEC-08) | `BuildingBlocks/Http/SecurityHeadersMiddleware.cs` | `HostingTests` |
+| Health `live`/`ready` (OBS-002) | `Nexora.Api/Health/*` | `HostingTests`, E2E smoke |
+| Migrations versionadas + roles sem BYPASSRLS (DATA-000, NFR-MIG) | `Nexora.Migrations`, `infra/postgres/init/01-roles.sh` | `MigrationsTests`, `DatabaseRolesTests` |
+| Outbox transacional (ADR-007) | `BuildingBlocks/Outbox/*`, `Notifications/Infrastructure/Email/*` | `OutboxTests`, `OutboxProcessingTests`, `EmailOutboxHandlerTests` |
+| Redação de dados sensíveis (OBS-003) | `BuildingBlocks/Security/SensitiveDataRedactor.cs` | `SensitiveDataRedactorTests` |
+| Fronteiras de módulo (NFR-MNT-01) | estrutura `src/Modules/*` | `ModuleBoundaryTests` |
+| Contrato OpenAPI + cliente TS (ADR-010, NFR-MNT-04) | `contracts/openapi.json`, `frontend/src/shared/api/*` | `OpenApiContractTests`, `npm run api:check`, `client.test.ts` |
+| App shell acessível (UX-001, NFR-A11Y) | `frontend/src/app/*`, `src/routes/*` | `app-shell.test.tsx`, `api-status.test.tsx`, E2E axe |
+| CI (DEP-000, NFR-MNT-02/03, NFR-SEC-09/10) | `.github/workflows/ci.yml`, `scripts/ci/check-skipped-tests.py` | validado localmente passo a passo |
