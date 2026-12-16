@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nexora.Api/Nexora.Api.csproj" />
+    <Project Path="src/Nexora.BuildingBlocks/Nexora.BuildingBlocks.csproj" />
+    <Project Path="src/Nexora.Migrations/Nexora.Migrations.csproj" />
+    <Project Path="src/Nexora.Tools/Nexora.Tools.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Audit/">
+    <Project Path="src/Modules/Audit/Nexora.Modules.Audit.Contracts/Nexora.Modules.Audit.Contracts.csproj" />
+    <Project Path="src/Modules/Audit/Nexora.Modules.Audit/Nexora.Modules.Audit.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Billing/">
+    <Project Path="src/Modules/Billing/Nexora.Modules.Billing.Contracts/Nexora.Modules.Billing.Contracts.csproj" />
+    <Project Path="src/Modules/Billing/Nexora.Modules.Billing/Nexora.Modules.Billing.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/Nexora.Modules.Identity.Contracts/Nexora.Modules.Identity.Contracts.csproj" />
+    <Project Path="src/Modules/Identity/Nexora.Modules.Identity/Nexora.Modules.Identity.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Notifications/">
+    <Project Path="src/Modules/Notifications/Nexora.Modules.Notifications.Contracts/Nexora.Modules.Notifications.Contracts.csproj" />
+    <Project Path="src/Modules/Notifications/Nexora.Modules.Notifications/Nexora.Modules.Notifications.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Organizations/">
+    <Project Path="src/Modules/Organizations/Nexora.Modules.Organizations.Contracts/Nexora.Modules.Organizations.Contracts.csproj" />
+    <Project Path="src/Modules/Organizations/Nexora.Modules.Organizations/Nexora.Modules.Organizations.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Teams/">
+    <Project Path="src/Modules/Teams/Nexora.Modules.Teams/Nexora.Modules.Teams.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nexora.ArchitectureTests/Nexora.ArchitectureTests.csproj" />
+    <Project Path="tests/Nexora.IntegrationTests/Nexora.IntegrationTests.csproj" />
+    <Project Path="tests/Nexora.TestKit/Nexora.TestKit.csproj" />
+    <Project Path="tests/Nexora.UnitTests/Nexora.UnitTests.csproj" />
+  </Folder>
+</Solution>

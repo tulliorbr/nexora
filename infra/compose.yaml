@@ -1,0 +1,90 @@
+# Nexora — local environment (specs/15-deployment, D-003).
+# Default profile: dependencies only (run the API with `dotnet watch` and the SPA with `npm run dev`).
+#   docker compose -f infra/compose.yaml --env-file infra/.env up -d --wait
+# Optional profiles: `oidc-mock` (fake OIDC IdP for Google login tests), `full` (API + SPA in containers).
+name: nexora
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nexora}
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?run infra/scripts/init-env.sh}
+      NEXORA_OWNER_PASSWORD: ${NEXORA_OWNER_PASSWORD:?run infra/scripts/init-env.sh}
+      NEXORA_APP_PASSWORD: ${NEXORA_APP_PASSWORD:?run infra/scripts/init-env.sh}
+      NEXORA_SYSTEM_PASSWORD: ${NEXORA_SYSTEM_PASSWORD:?run infra/scripts/init-env.sh}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # Web UI / API
+    environment:
+      MP_MAX_MESSAGES: 5000
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5
+    ports:
+      - "127.0.0.1:18888:18888" # UI
+      - "127.0.0.1:4317:18889"  # OTLP gRPC
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"  # local only, bound to 127.0.0.1
+
+  oidc-mock:
+    image: ghcr.io/navikt/mock-oauth2-server:8.1.0
+    profiles: ["oidc-mock"]
+    ports:
+      - "127.0.0.1:8090:8080"
+
+  nexora-migrator:
+    profiles: ["full"]
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+      target: migrator
+    environment:
+      ConnectionStrings__Migrations: Host=postgres;Database=${POSTGRES_DB:-nexora};Username=nexora_owner;Password=${NEXORA_OWNER_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nexora-api:
+    profiles: ["full"]
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+      target: api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: https://+:8443
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /certs/nexora-dev.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${DEV_CERT_PASSWORD}
+      ConnectionStrings__App: Host=postgres;Database=${POSTGRES_DB:-nexora};Username=nexora_app;Password=${NEXORA_APP_PASSWORD}
+      ConnectionStrings__System: Host=postgres;Database=${POSTGRES_DB:-nexora};Username=nexora_system;Password=${NEXORA_SYSTEM_PASSWORD}
+      Email__Smtp__Host: mailpit
+      Email__Smtp__Port: "1025"
+      Email__PublicBaseUrl: https://localhost:8443
+      Telemetry__OtlpEndpoint: http://aspire-dashboard:18889
+    ports:
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      nexora-migrator:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+
+volumes:
+  pgdata:

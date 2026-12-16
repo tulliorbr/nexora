@@ -1,0 +1,9 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Test naming and fixtures: CA1711 (suffixes), CA1001/CA2000 handled by xUnit lifecycles. -->
+    <NoWarn>$(NoWarn);CA1711;CA1861;CA2000;CA1001</NoWarn>
+  </PropertyGroup>
+</Project>

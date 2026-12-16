@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Nexora.BuildingBlocks\Nexora.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Nexora.Modules.Audit.Contracts\Nexora.Modules.Audit.Contracts.csproj" />
+    <ProjectReference Include="..\..\Organizations\Nexora.Modules.Organizations.Contracts\Nexora.Modules.Organizations.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\Nexora.Modules.Identity.Contracts\Nexora.Modules.Identity.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Nexora.UnitTests" />
+    <InternalsVisibleTo Include="Nexora.IntegrationTests" />
+  </ItemGroup>
+</Project>
