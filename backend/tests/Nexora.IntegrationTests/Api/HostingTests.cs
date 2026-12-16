@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
 using Nexora.TestKit;
 
 namespace Nexora.IntegrationTests.Api;
@@ -55,5 +56,20 @@ public sealed class HostingTests(PostgresFixture postgres) : IAsyncLifetime
         response.Headers.GetValues("Referrer-Policy").ShouldContain("strict-origin-when-cross-origin");
         response.Headers.GetValues("X-Frame-Options").ShouldContain("DENY");
         response.Headers.GetValues("Content-Security-Policy").Single().ShouldContain("frame-ancestors 'none'");
+    }
+
+    [Fact] // NFR-SEC-02: every API endpoint states explicitly whether it is anonymous or authenticated
+    public void Every_api_endpoint_declares_its_authentication_requirement()
+    {
+        var endpoints = _factory.Services.GetRequiredService<Microsoft.AspNetCore.Routing.EndpointDataSource>().Endpoints
+            .OfType<Microsoft.AspNetCore.Routing.RouteEndpoint>()
+            .Where(e => e.RoutePattern.RawText?.StartsWith("/api/v1/", StringComparison.Ordinal) == true)
+            .ToList();
+
+        endpoints.ShouldNotBeEmpty();
+        endpoints.Where(e => e.Metadata.GetMetadata<Microsoft.AspNetCore.Authorization.IAllowAnonymous>() is null
+                && e.Metadata.GetMetadata<Microsoft.AspNetCore.Authorization.IAuthorizeData>() is null)
+            .Select(e => e.RoutePattern.RawText)
+            .ShouldBeEmpty();
     }
 }

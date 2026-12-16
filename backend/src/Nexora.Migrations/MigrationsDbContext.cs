@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Nexora.BuildingBlocks.Persistence;
+using Nexora.Modules.Audit.Infrastructure;
+using Nexora.Modules.Identity.Infrastructure;
 
 namespace Nexora.Migrations;
 
@@ -21,7 +23,8 @@ public sealed class MigrationsDbContext(DbContextOptions<MigrationsDbContext> op
     {
         ArgumentNullException.ThrowIfNull(modelBuilder);
         modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration());
-        // Module configurations are added here as modules gain persistence (M1+).
+        IdentityModelConfiguration.Apply(modelBuilder);
+        AuditModelConfiguration.Apply(modelBuilder);
     }
 }
 

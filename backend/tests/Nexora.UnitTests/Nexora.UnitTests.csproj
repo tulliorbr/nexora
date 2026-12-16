@@ -12,6 +12,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Nexora.BuildingBlocks\Nexora.BuildingBlocks.csproj" />
     <ProjectReference Include="..\..\src\Modules\Notifications\Nexora.Modules.Notifications\Nexora.Modules.Notifications.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\Nexora.Modules.Identity\Nexora.Modules.Identity.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

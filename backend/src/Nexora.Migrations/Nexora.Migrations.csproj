@@ -7,5 +7,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nexora.BuildingBlocks\Nexora.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Modules\Identity\Nexora.Modules.Identity\Nexora.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\Audit\Nexora.Modules.Audit\Nexora.Modules.Audit.csproj" />
   </ItemGroup>
 </Project>

@@ -19,6 +19,7 @@ public static class NotificationsModule
             .ValidateOnStart();
         services.TryAddSingleton<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IOutboxMessageHandler, EmailOutboxHandler>();
+        services.AddScoped<Contracts.IEmailOutbox, EmailOutbox>();
         services.AddEndpointsFrom(typeof(NotificationsModule).Assembly);
         return services;
     }

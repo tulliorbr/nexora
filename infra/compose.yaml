@@ -72,6 +72,8 @@ services:
       ASPNETCORE_Kestrel__Certificates__Default__Password: ${DEV_CERT_PASSWORD}
       ConnectionStrings__App: Host=postgres;Database=${POSTGRES_DB:-nexora};Username=nexora_app;Password=${NEXORA_APP_PASSWORD}
       ConnectionStrings__System: Host=postgres;Database=${POSTGRES_DB:-nexora};Username=nexora_system;Password=${NEXORA_SYSTEM_PASSWORD}
+      Authentication__Jwt__SigningKeys__0__Kid: ${JWT_SIGNING_KEY_KID}
+      Authentication__Jwt__SigningKeys__0__PrivateKeyPem: ${JWT_SIGNING_KEY_PEM}
       Email__Smtp__Host: mailpit
       Email__Smtp__Port: "1025"
       Email__PublicBaseUrl: https://localhost:8443
