@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { seriousA11yViolations } from '@/test/a11y'
+import { renderWithProviders as render } from '@/test/render'
 import { AppShell } from './app-shell'
 
 describe('AppShell', () => {

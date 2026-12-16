@@ -18,5 +18,10 @@ export const csrfMiddleware: Middleware = {
 }
 
 /** Typed client generated from contracts/openapi.json (ADR-010). Same origin: cookies are sent automatically. */
-export const api = createClient<paths>({ baseUrl: '/', credentials: 'same-origin' })
+export const api = createClient<paths>({
+  baseUrl: globalThis.location.origin,
+  credentials: 'same-origin',
+  // Resolve fetch per call (not at import time) so instrumentation and test interceptors are honoured.
+  fetch: (request) => globalThis.fetch(request),
+})
 api.use(csrfMiddleware)

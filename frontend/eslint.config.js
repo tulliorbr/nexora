@@ -59,7 +59,14 @@ export default tseslint.config(
   {
     // TanStack Router route files export `Route` plus private components; code splitting handles HMR.
     files: ['src/routes/**/*.tsx'],
-    rules: { 'react-refresh/only-export-components': 'off' },
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      // `throw redirect(...)` is TanStack Router's documented control flow in beforeLoad/loader.
+      '@typescript-eslint/only-throw-error': [
+        'error',
+        { allow: [{ from: 'package', package: '@tanstack/router-core', name: 'Redirect' }] },
+      ],
+    },
   },
   {
     files: ['*.config.{ts,js}', 'e2e/**/*.ts'],

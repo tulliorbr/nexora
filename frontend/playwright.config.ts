@@ -23,5 +23,11 @@ export default defineConfig({
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : { command: 'npm run dev', url: baseURL, reuseExistingServer: !isCI, ignoreHTTPSErrors: true, timeout: 60_000 },
+    : {
+        command: 'npm run dev',
+        url: baseURL,
+        reuseExistingServer: !isCI,
+        ignoreHTTPSErrors: true,
+        timeout: 60_000,
+      },
 })

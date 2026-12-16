@@ -34,3 +34,20 @@ export function ApiStatus() {
     </section>
   )
 }
+
+/** Compact readiness line for layout footers. */
+export function ApiStatusLine() {
+  const { data, isPending, isError } = useQuery(healthQuery)
+  const text = isPending
+    ? 'Verificando API…'
+    : isError
+      ? 'API indisponível'
+      : data.status === 'Healthy'
+        ? 'API operacional'
+        : 'API com problemas'
+  return (
+    <span role="status" aria-live="polite" className="text-xs">
+      {text}
+    </span>
+  )
+}
