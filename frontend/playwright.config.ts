@@ -8,6 +8,7 @@ const isCI = Boolean(process.env.CI)
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: '**/screenshots/**', // portfolio captures: npm run screenshots
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
