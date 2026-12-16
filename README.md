@@ -11,8 +11,8 @@ verificáveis (veja [`specs/`](specs/README.md)).
 | Qualidade | xUnit v3, Testcontainers, NetArchTest, Vitest, Testing Library, MSW, axe, Playwright |
 | Operação | Docker Compose, OpenTelemetry → Aspire Dashboard, GitHub Actions |
 
-> Estado atual: **Fundação (M0)**. As funcionalidades de produto chegam a partir do M1 (veja o
-> [backlog](specs/plan/backlog.md)).
+> Estado atual: **M1 — identidade básica** (cadastro, verificação de e-mail, login/logout, recuperação de senha).
+> Organizações chegam no M3 (veja o [backlog](specs/plan/backlog.md)).
 
 ## Pré-requisitos
 
@@ -24,7 +24,8 @@ verificáveis (veja [`specs/`](specs/README.md)).
 ## Primeira execução
 
 ```bash
-# 1. Senhas locais aleatórias em infra/.env + connection strings em dotnet user-secrets
+# 1. Senhas locais aleatórias e chave ES256 de assinatura do JWT em infra/.env (fora do git)
+#    + connection strings e chave em dotnet user-secrets
 bash infra/scripts/init-env.sh
 
 # 2. Certificado HTTPS de desenvolvimento (cookies Secure/SameSite como em produção, D-005)
@@ -80,7 +81,8 @@ cd ../frontend && npm run api:generate
 # Frontend
 npm run lint && npm run typecheck && npm test
 
-# E2E (com a API em execução)
+# E2E (com Postgres + Mailpit do Compose, migrations aplicadas e a API em execução)
+# Os e-mails de verificação/recuperação são lidos pela API do Mailpit (MAILPIT_URL, padrão http://localhost:8025)
 npx playwright install chromium
 npm run e2e
 ```

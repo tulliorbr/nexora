@@ -15,8 +15,8 @@ Projeto conduzido com **Spec-Driven Development**: nenhuma funcionalidade é imp
 | B — Specs | 🟡 Escrita completa — aguardando validação final do dono do produto |
 | C — Arquitetura | 🟡 Escrita completa — aguardando validação final |
 | D — Plano | 🟡 Escrita completa — aguardando validação final |
-| E — Fundação | 🟡 M0 implementado (T-0.1–T-0.11; T-0.12 parcial) — aguardando validação |
-| F — Implementação | ⏸️ |
+| E — Fundação | 🟡 M0 implementado (T-0.1–T-0.12) — aguardando validação |
+| F — Implementação | 🟡 M1 (identidade básica, T-1.1–T-1.10) implementado — aguardando validação |
 | G — Verificação | ⏸️ |
 | H — Release (local; deploy opcional, D-003) | ⏸️ |
 

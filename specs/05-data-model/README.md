@@ -73,7 +73,7 @@ Legenda: **PK** chave primária · **FK** chave estrangeira · **UQ** único · 
 | lockout_notified_at | timestamptz? | |
 | terms_version | text | NOT NULL |
 | terms_accepted_at | timestamptz | NOT NULL |
-| last_active_organization_id | uuid? | FK → `orgs.organizations(id)` ON DELETE SET NULL (TEN-003) |
+| last_active_organization_id | uuid? | FK → `orgs.organizations(id)` ON DELETE SET NULL (TEN-003); a FK entra no M3 com o schema `orgs` (D-035) |
 | created_at / updated_at | timestamptz | NOT NULL |
 | deleted_at | timestamptz? | PRIV-003 |
 
@@ -226,6 +226,7 @@ PK: `(team_id, membership_id)`. IX: `(organization_id, membership_id)` (equipes 
 | subject_user_id | uuid? | NOT NULL quando `scope='user'` (CK) |
 | actor_type | text | CK `IN ('user','system','payment_provider')` |
 | actor_user_id | uuid? | sem FK (o usuário pode ser anonimizado, mas nunca apagado fisicamente enquanto houver eventos) |
+| actor_display | text? | ≤ 100; nome do ator no momento do evento (D-034) |
 | action | text | ex.: `member.role_changed`; CK `action ~ '^[a-z_]+\.[a-z_]+$'` |
 | resource_type | text | NOT NULL |
 | resource_id | text? | |

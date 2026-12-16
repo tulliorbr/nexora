@@ -102,3 +102,27 @@ Status 🚧 até a spec ser aprovada e o pipeline rodar verde no GitHub (o CI ai
 | Contrato OpenAPI + cliente TS (ADR-010, NFR-MNT-04) | `contracts/openapi.json`, `frontend/src/shared/api/*` | `OpenApiContractTests`, `npm run api:check`, `client.test.ts` |
 | App shell acessível (UX-001, NFR-A11Y) | `frontend/src/app/*`, `src/routes/*` | `app-shell.test.tsx`, `api-status.test.tsx`, E2E axe |
 | CI (DEP-000, NFR-MNT-02/03, NFR-SEC-09/10) | `.github/workflows/ci.yml`, `scripts/ci/check-skipped-tests.py` | validado localmente passo a passo |
+
+## Identidade básica (M1) — implementação e testes
+
+Status 🚧 até revisão do usuário e pipeline verde no GitHub.
+
+| Spec / AC | Implementação | Teste(s) |
+|---|---|---|
+| AUTH-001 AC-01…07, AC-09, AC-11 | `Identity/Application/Signup.cs`, `Domain/PasswordPolicy.cs` | `SignupTests`, `IdentityDomainTests`, `signup-form.test.tsx`, E2E `auth.spec.ts` |
+| AUTH-001 AC-08 (expurgo) | `Identity/Infrastructure/IdentityCleanupJob.cs` | `IdentityCleanupJobTests` |
+| AUTH-002 AC-01…07, AC-09 | `Identity/Application/EmailVerification.cs` | `EmailVerificationTests`, `verify-email.test.tsx`, E2E |
+| AUTH-003 AC-01…06, AC-10 | `Identity/Application/Login.cs`, `Infrastructure/AuthCookies.cs` | `LoginTests`, `login-form.test.tsx`, E2E |
+| AUTH-003 AC-07/08 (returnUrl, destino) | `frontend/src/shared/lib/return-url.ts`, `features/auth/destination.ts` | `return-url.test.ts`, `destination.test.ts`, `routes.test.tsx` |
+| AUTH-003 AC-11 (logout multi-aba) | `features/auth/broadcast.ts`, `session-sync.ts` | `session-sync.test.ts`, E2E `auth.spec.ts` |
+| AUTH-004 AC-01…09 | `Identity/Application/Passwords.cs` | `PasswordTests`, `password-forms.test.tsx`, E2E |
+| AUTH-006 AC-01 (expiração), AC-07, AC-08, AC-09 | `Infrastructure/AuthenticationSetup.cs`, `AccessTokens.cs`, `SessionValidator.cs`, `Application/SessionIssuer.cs` | `LoginTests` |
+| AUTH-007 AC-01…08 | `BuildingBlocks/RateLimiting/*`, `Domain/LockoutPolicy.cs`, `Nexora.Api/Hosting/ServiceRegistration.cs` | `AbuseProtectionTests`, `SlidingWindowLogLimiterTests`, `IdentityDomainTests` |
+| AUTH-007 AC-09 / NFR-OBS-04 (logs sem segredos) | `BuildingBlocks/Security/*` | `AuditTests` (captura de logs) |
+| AUD-001 AC-02…07, AC-09 | `Audit/Infrastructure/*`, migration `IdentityAndAudit` | `AuditTests` |
+| CSRF (AUTH README §2.4, NFR-SEC-04) | `BuildingBlocks/Http/Antiforgery.cs` | `SignupTests`, `LoginTests` |
+| Unit of work / RLS GUCs (ARCH-000 §9) | `BuildingBlocks/Persistence/UnitOfWork*.cs` | `UnitOfWorkTests`, `AuditTests` |
+| NFR-SEC-02 (endpoints declaram autenticação) | `Identity/Endpoints/AuthEndpoints.cs` | `HostingTests.Every_api_endpoint_declares_its_authentication_requirement` |
+| UX-002/003/004 telas de autenticação | `frontend/src/routes/_auth/*`, `features/auth/*`, `shared/ui/*` | testes de componente com axe, `routes.test.tsx`, E2E axe + reflow |
+
+Fora do M1 (planejado): AUTH-006 refresh/rotação (T-2.1), interceptor com refresh (T-2.3), AUTH-002.AC-08 e demais ACs de UI que dependem de convites (MEM-002).

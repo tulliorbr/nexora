@@ -17,22 +17,22 @@ Formato: `T-<milestone>.<n>`. **Dep.** = tarefas que precisam estar concluídas 
 | T-0.9 | Geração do cliente TS a partir do OpenAPI (openapi-typescript + openapi-fetch) e verificação de divergência | ADR-010, NFR-MNT-04 | T-0.6, T-0.8 | ✅ |
 | T-0.10 | Playwright: projeto E2E contra o ambiente local, com um smoke test (`/health` + página inicial) | 14-testing | T-0.8 | ✅ |
 | T-0.11 | GitHub Actions: build, format/lint, testes backend (com Postgres via Testcontainers), testes frontend, migrations do zero + "sem mudanças pendentes", contrato TS, E2E smoke, audit de dependências, secret scanning, relatório de testes ignorados | 14, 15, NFR-MNT-02/03, NFR-SEC-09/10 | T-0.3, T-0.5, T-0.9, T-0.10 | ✅ |
-| T-0.12 | Outbox: worker com retry exponencial, dead-letter, propagação de trace; adaptador SMTP (Mailpit) e templates de e-mail pt-BR | ADR-007, NFR-AVL-02/03 | T-0.5, T-0.7 | 🚧 worker, retry, dead-letter, trace e SMTP prontos; templates pt-BR entram com o primeiro e-mail (T-1.5) |
+| T-0.12 | Outbox: worker com retry exponencial, dead-letter, propagação de trace; adaptador SMTP (Mailpit) e templates de e-mail pt-BR | ADR-007, NFR-AVL-02/03 | T-0.5, T-0.7 | ✅ |
 
 ## M1 — Identidade básica
 
 | ID | Tarefa | Specs | Dep. | Status |
 |---|---|---|---|---|
-| T-1.1 | Infraestrutura de auditoria: tabela, `IAuditWriter` transacional, catálogo de ações, allowlist de metadados (sem consulta ainda) | AUD-001 | T-0.5 | ⏳ |
-| T-1.2 | Schema `identity` (usuários, tokens, logins externos, sessões, refresh) + Identity configurado (PBKDF2 ≥ 210k, normalização de e-mail) | 05, AUTH README §5, ADR-002 | T-0.5 | ⏳ |
-| T-1.3 | Antiforgery (`/auth/csrf`, header obrigatório em mutações) + teste global de CSRF | AUTH README §2.4, NFR-SEC-04 | T-0.6 | ⏳ |
-| T-1.4 | Rate limiting: políticas nomeadas configuráveis, relógio injetável | AUTH-007.FR-01, §5 | T-0.6 | ⏳ |
-| T-1.5 | Cadastro (API): política de senha + lista comum, respostas uniformes, conta pendente, outbox | AUTH-001 | T-1.1–T-1.4, T-0.12 | ⏳ |
-| T-1.6 | Verificação de e-mail (API) + reenvio limitado + job de expurgo de pendentes | AUTH-002, AUTH-001.FR-08 | T-1.5 | ⏳ |
-| T-1.7 | Emissão de sessão + access JWT (chave com `kid`) + cookies; login/logout/me; lockout | AUTH-003, AUTH-007.FR-02/03, AUTH-006.FR-01/02 | T-1.2, T-1.3 | ⏳ |
-| T-1.8 | Esqueci/redefinir/trocar senha + revogação de sessões | AUTH-004 | T-1.7 | ⏳ |
-| T-1.9 | UI: telas de cadastro, verificar e-mail, login, esqueci/redefinir senha; boot de sessão; guardas de rota | AUTH-001–004, 17-ui-ux | T-0.8, T-0.9, T-1.5–T-1.8 | ⏳ |
-| T-1.10 | E2E: cadastro → Mailpit → verificação → login → logout; recuperação de senha | AUTH-001–004 | T-1.9 | ⏳ |
+| T-1.1 | Infraestrutura de auditoria: tabela, `IAuditWriter` transacional, catálogo de ações, allowlist de metadados (sem consulta ainda) | AUD-001 | T-0.5 | ✅ |
+| T-1.2 | Schema `identity` (usuários, tokens, logins externos, sessões, refresh) + Identity configurado (PBKDF2 ≥ 210k, normalização de e-mail) | 05, AUTH README §5, ADR-002 | T-0.5 | ✅ |
+| T-1.3 | Antiforgery (`/auth/csrf`, header obrigatório em mutações) + teste global de CSRF | AUTH README §2.4, NFR-SEC-04 | T-0.6 | ✅ |
+| T-1.4 | Rate limiting: políticas nomeadas configuráveis, relógio injetável | AUTH-007.FR-01, §5 | T-0.6 | ✅ |
+| T-1.5 | Cadastro (API): política de senha + lista comum, respostas uniformes, conta pendente, outbox | AUTH-001 | T-1.1–T-1.4, T-0.12 | ✅ |
+| T-1.6 | Verificação de e-mail (API) + reenvio limitado + job de expurgo de pendentes | AUTH-002, AUTH-001.FR-08 | T-1.5 | ✅ |
+| T-1.7 | Emissão de sessão + access JWT (chave com `kid`) + cookies; login/logout/me; lockout | AUTH-003, AUTH-007.FR-02/03, AUTH-006.FR-01/02 | T-1.2, T-1.3 | ✅ |
+| T-1.8 | Esqueci/redefinir/trocar senha + revogação de sessões | AUTH-004 | T-1.7 | ✅ |
+| T-1.9 | UI: telas de cadastro, verificar e-mail, login, esqueci/redefinir senha; boot de sessão; guardas de rota | AUTH-001–004, 17-ui-ux | T-0.8, T-0.9, T-1.5–T-1.8 | ✅ |
+| T-1.10 | E2E: cadastro → Mailpit → verificação → login → logout; recuperação de senha | AUTH-001–004 | T-1.9 | ✅ |
 
 ## M2 — Sessões
 
