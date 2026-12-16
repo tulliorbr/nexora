@@ -1,16 +1,10 @@
+import type { components } from './schema'
+
 /**
- * RFC 9457 problem details with the Nexora extensions (specs/12-api-contracts §4): `code`, `traceId`, `errors`.
- * The OpenAPI document does not describe the extensions yet, so they are typed here.
+ * RFC 9457 problem details with the Nexora extensions (specs/12-api-contracts §4), typed from the OpenAPI contract.
+ * Partial because responses that do not come from the API (proxy errors, network failures) lack the fields.
  */
-export interface ApiProblem {
-  type?: string | null
-  title?: string | null
-  status?: number | null
-  detail?: string | null
-  code?: string
-  traceId?: string
-  errors?: Record<string, string[]>
-}
+export type ApiProblem = Partial<components['schemas']['ProblemDetails']>
 
 /** Error thrown by {@link call}: carries the HTTP status, the stable `code` and per-field messages. */
 export class ApiError extends Error {

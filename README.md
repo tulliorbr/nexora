@@ -17,7 +17,8 @@ verificáveis (veja [`specs/`](specs/README.md)).
 ## Pré-requisitos
 
 - Docker (Desktop) com Compose v2
-- .NET SDK 10.0.1xx
+- .NET SDK 10 (10.0.100 ou mais recente) com runtime ASP.NET Core **≥ 10.0.16** — versões anteriores têm a
+  vulnerabilidade GHSA-jhxf-6qff-p2jg (D-036); confira com `dotnet --list-runtimes`
 - Node.js 24
 - Bash (no Windows: Git Bash)
 
@@ -44,6 +45,16 @@ dotnet watch --project backend/src/Nexora.Api
 
 # 6. SPA (https://localhost:5173, proxy de /api para a API — mesma origem)
 cd frontend && npm install && npm run dev
+```
+
+Se a porta 5173 estiver ocupada por outro projeto, escolha outra porta para a SPA e aponte os links dos e-mails
+para ela (o Vite usa `strictPort` e falha em vez de trocar de porta sozinho):
+
+```bash
+# terminal da API
+Email__PublicBaseUrl=https://localhost:5174 dotnet watch --project backend/src/Nexora.Api
+# terminal da SPA (e também do `npm run e2e`)
+NEXORA_WEB_PORT=5174 npm run dev
 ```
 
 | Endereço | O que é |

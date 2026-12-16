@@ -16,6 +16,9 @@ const https =
     : undefined
 
 const apiTarget = process.env.NEXORA_API_URL ?? 'https://localhost:5001'
+// Override when 5173 is taken by another project; strictPort fails fast instead of silently moving to another port
+// (the API's Email:PublicBaseUrl must point to the same port for e-mail links to work).
+const port = Number(process.env.NEXORA_WEB_PORT ?? 5173)
 
 export default defineConfig({
   plugins: [tanstackRouter({ target: 'react', autoCodeSplitting: true }), react(), tailwindcss()],
@@ -23,7 +26,7 @@ export default defineConfig({
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
   server: {
-    port: 5173,
+    port,
     strictPort: true,
     ...(https ? { https } : {}),
     proxy: {

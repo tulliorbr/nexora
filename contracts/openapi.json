@@ -544,6 +544,10 @@
         }
       },
       "ProblemDetails": {
+        "required": [
+          "code",
+          "traceId"
+        ],
         "type": "object",
         "properties": {
           "type": {
@@ -578,6 +582,24 @@
               "null",
               "string"
             ]
+          },
+          "code": {
+            "type": "string",
+            "description": "Stable, machine-readable error code (e.g. auth.invalid_credentials)."
+          },
+          "traceId": {
+            "type": "string",
+            "description": "W3C trace id of the request, for support and log correlation."
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Validation messages per field (camelCase), present on 400 responses with code validation.failed."
           }
         }
       },

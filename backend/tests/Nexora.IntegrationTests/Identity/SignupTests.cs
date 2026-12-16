@@ -155,15 +155,37 @@ public sealed class SignupTests(PostgresFixture postgres) : IAsyncLifetime
     {
         await CreateVerifiedUserAsync(_factory, postgres, "existe@exemplo.com");
         using var browser = await _factory.CreateBrowserAsync(Ct);
-        var newTimes = new List<double>();
-        var existingTimes = new List<double>();
-        for (var i = 0; i < 30; i++)
+        // Warm-up: JIT, connection pool and PBKDF2 code paths, so the first samples do not skew either series.
+        for (var i = 0; i < 5; i++)
         {
-            newTimes.Add(await TimeAsync(() => browser.SignupAsync($"novo{i}@exemplo.com")));
-            existingTimes.Add(await TimeAsync(() => browser.SignupAsync("existe@exemplo.com")));
+            await TimeAsync(() => browser.SignupAsync($"aquecimento{i}@exemplo.com"));
+            await TimeAsync(() => browser.SignupAsync("existe@exemplo.com"));
         }
 
-        Math.Abs(Median(newTimes) - Median(existingTimes)).ShouldBeLessThan(50);
+        var newTimes = new List<double>();
+        var existingTimes = new List<double>();
+        for (var i = 0; i < 40; i++)
+        {
+            // Interleaved, alternating which branch runs first, so machine-wide slowdowns hit both series alike.
+            if (i % 2 == 0)
+            {
+                newTimes.Add(await TimeAsync(() => browser.SignupAsync($"novo{i}@exemplo.com")));
+                existingTimes.Add(await TimeAsync(() => browser.SignupAsync("existe@exemplo.com")));
+            }
+            else
+            {
+                existingTimes.Add(await TimeAsync(() => browser.SignupAsync("existe@exemplo.com")));
+                newTimes.Add(await TimeAsync(() => browser.SignupAsync($"novo{i}@exemplo.com")));
+            }
+        }
+
+        // A real leak (skipping the password hash for existing e-mails) differs by the full PBKDF2 cost; the tolerance
+        // scales with the machine's speed so slow CI runners do not fail on noise, and never drops below 50 ms.
+        var newMedian = Median(newTimes);
+        var existingMedian = Median(existingTimes);
+        var tolerance = Math.Max(50, 0.25 * Math.Max(newMedian, existingMedian));
+        Math.Abs(newMedian - existingMedian).ShouldBeLessThan(
+            tolerance, $"median new={newMedian:F1} ms, existing={existingMedian:F1} ms");
     }
 
     private static async Task<double> TimeAsync(Func<Task<HttpResponseMessage>> action)

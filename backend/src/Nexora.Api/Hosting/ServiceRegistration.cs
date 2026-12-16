@@ -30,7 +30,7 @@ internal static class ServiceRegistration
             doc.Info.Description = "Multi-tenant organization management API. See specs/12-api-contracts.";
             doc.Servers = []; // host-independent contract (contracts/openapi.json)
             return Task.CompletedTask;
-        }));
+        }).AddSchemaTransformer<ProblemDetailsSchemaTransformer>());
 
         services.Configure<ForwardedHeadersOptions>(o =>
         {

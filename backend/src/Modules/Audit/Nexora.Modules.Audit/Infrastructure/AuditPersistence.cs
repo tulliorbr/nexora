@@ -64,6 +64,8 @@ public static class AuditModelConfiguration
                     "(scope = 'organization' AND organization_id IS NOT NULL) OR (scope = 'user' AND subject_user_id IS NOT NULL)");
                 t.HasCheckConstraint("ck_audit_events_actor_type", "actor_type IN ('user','system','payment_provider')");
                 t.HasCheckConstraint("ck_audit_events_action", "action ~ '^[a-z_]+\\.[a-z_]+$'");
+                // Safety net only: AUD-001.BR-04 (4 KB of serialized JSON) is enforced by AuditLog before insert.
+                // pg_column_size measures the jsonb binary form, which can exceed the JSON text size, hence the margin.
                 t.HasCheckConstraint("ck_audit_events_metadata_size", "pg_column_size(metadata) <= 8192");
             });
             builder.HasKey(e => e.Id);

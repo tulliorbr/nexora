@@ -215,6 +215,14 @@ export interface components {
             status?: null | number | string;
             detail?: null | string;
             instance?: null | string;
+            /** @description Stable, machine-readable error code (e.g. auth.invalid_credentials). */
+            code: string;
+            /** @description W3C trace id of the request, for support and log correlation. */
+            traceId: string;
+            /** @description Validation messages per field (camelCase), present on 400 responses with code validation.failed. */
+            errors?: {
+                [key: string]: string[];
+            };
         };
         ResendVerificationRequest: {
             email: null | string;

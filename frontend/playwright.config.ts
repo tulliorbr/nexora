@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test'
 
 // E2E against the real stack (specs/14-testing): Vite dev server (same-origin proxy) → API → PostgreSQL.
 // The API must be running (locally: `dotnet run --project backend/src/Nexora.Api`; CI starts it before this step).
-const baseURL = process.env.E2E_BASE_URL ?? 'https://localhost:5173'
+// NEXORA_WEB_PORT is shared with vite.config.ts; start the API with Email__PublicBaseUrl on the same port.
+const baseURL = process.env.E2E_BASE_URL ?? `https://localhost:${process.env.NEXORA_WEB_PORT ?? '5173'}`
 const isCI = Boolean(process.env.CI)
 
 export default defineConfig({
