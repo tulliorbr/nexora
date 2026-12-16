@@ -15,4 +15,7 @@ public static class NexoraTelemetry
 
     public static readonly Counter<long> OutboxProcessed =
         Meter.CreateCounter<long>("nexora.outbox.processed", description: "Outbox messages processed, by type and result.");
+
+    public static readonly Counter<long> RateLimited =
+        Meter.CreateCounter<long>("nexora.auth.rate_limited", description: "Requests rejected by rate limiting, by policy.");
 }

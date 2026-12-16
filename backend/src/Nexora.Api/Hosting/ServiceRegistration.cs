@@ -5,6 +5,7 @@ using Nexora.Api.Health;
 using Nexora.BuildingBlocks;
 using Nexora.BuildingBlocks.Http;
 using Nexora.BuildingBlocks.Persistence;
+using Nexora.BuildingBlocks.RateLimiting;
 using Nexora.Modules.Audit;
 using Nexora.Modules.Billing;
 using Nexora.Modules.Identity;
@@ -33,18 +34,27 @@ internal static class ServiceRegistration
 
         services.Configure<ForwardedHeadersOptions>(o =>
         {
-            o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+            // AUTH-007.FR-05: trust X-Forwarded-* only from configured proxies. With empty KnownProxies/KnownIPNetworks
+            // the middleware would accept the header from ANY peer, so forwarding is disabled when none is configured.
+            var proxies = configuration.GetSection("ForwardedHeaders:KnownProxies").Get<string[]>() ?? [];
             o.KnownProxies.Clear();
             o.KnownIPNetworks.Clear();
-            foreach (var proxy in configuration.GetSection("ForwardedHeaders:KnownProxies").Get<string[]>() ?? [])
+            foreach (var proxy in proxies)
             {
                 o.KnownProxies.Add(IPAddress.Parse(proxy));
             }
+
+            o.ForwardedHeaders = proxies.Length == 0
+                ? ForwardedHeaders.None
+                : ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+            o.ForwardLimit = 1;
         });
 
         builder.AddNexoraTelemetry();
 
         services.AddNexoraBuildingBlocks(configuration);
+        services.AddNexoraAntiforgery();
+        services.AddNexoraRateLimiting(configuration);
         services
             .AddIdentityModule(configuration)
             .AddOrganizationsModule(configuration)

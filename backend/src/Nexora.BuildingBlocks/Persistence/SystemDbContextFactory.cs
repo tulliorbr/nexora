@@ -9,10 +9,15 @@ namespace Nexora.BuildingBlocks.Persistence;
 /// </summary>
 public sealed class SystemDbContextFactory(IOptions<DatabaseOptions> options)
 {
-    public InfraDbContext CreateInfra()
+    public InfraDbContext CreateInfra() => Create<InfraDbContext>(o => new InfraDbContext(o));
+
+    /// <summary>Creates a module context on the system connection (the caller owns and disposes it).</summary>
+    public TContext Create<TContext>(Func<DbContextOptions<TContext>, TContext> factory)
+        where TContext : DbContext
     {
-        var builder = new DbContextOptionsBuilder<InfraDbContext>();
+        ArgumentNullException.ThrowIfNull(factory);
+        var builder = new DbContextOptionsBuilder<TContext>();
         builder.UseNexoraNpgsql(options.Value.System);
-        return new InfraDbContext(builder.Options);
+        return factory(builder.Options);
     }
 }

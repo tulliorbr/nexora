@@ -2,11 +2,12 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Nexora.Api.Health;
 using Nexora.BuildingBlocks.Endpoints;
 using Nexora.BuildingBlocks.Http;
+using Nexora.BuildingBlocks.Persistence;
 using Scalar.AspNetCore;
 
 namespace Nexora.Api.Hosting;
 
-/// <summary>Request pipeline in the order defined by specs/04-architecture §8 (steps 1–5 for M0).</summary>
+/// <summary>Request pipeline in the order defined by specs/04-architecture §8.</summary>
 internal static class Pipeline
 {
     private const string DevToolsCsp = "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; frame-ancestors 'none'";
@@ -42,6 +43,11 @@ internal static class Pipeline
             app.UseStaticFiles();
         }
 
+        app.UseRouting();                                // 5
+        app.UseAuthentication();                         // 6–7 JWT cookie + active session (SessionValidator)
+        app.UseRateLimiter();                            // 8
+        app.UseNexoraAntiforgery();                      // 9 before any database access
+        app.UseAuthorization();                          // 10
         return app;
     }
 
@@ -60,7 +66,7 @@ internal static class Pipeline
             ResponseWriter = HealthResponseWriter.WriteAsync,
         }).AllowAnonymous();
 
-        var api = app.MapGroup("/api/v1");
+        var api = app.MapGroup("/api/v1").WithUnitOfWork(); // 11: transaction per request
         api.MapRegisteredEndpoints();
 
         // Unknown /api routes must return ProblemDetails, never the SPA.

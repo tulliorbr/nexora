@@ -21,4 +21,14 @@ public static class NpgsqlConventions
             .UseSnakeCaseNamingConvention();
         return builder;
     }
+
+    /// <summary>Same conventions over an existing connection (the request's unit of work).</summary>
+    public static DbContextOptionsBuilder UseNexoraNpgsql(this DbContextOptionsBuilder builder, System.Data.Common.DbConnection connection)
+    {
+        ArgumentNullException.ThrowIfNull(builder);
+        builder
+            .UseNpgsql(connection, npgsql => npgsql.MigrationsHistoryTable(SchemaNames.MigrationsHistoryTable, SchemaNames.Infra))
+            .UseSnakeCaseNamingConvention();
+        return builder;
+    }
 }

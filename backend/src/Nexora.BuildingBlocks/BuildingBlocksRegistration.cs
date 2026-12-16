@@ -21,8 +21,8 @@ public static class BuildingBlocksRegistration
             .ValidateOnStart();
         services.AddOptions<OutboxOptions>().Bind(configuration.GetSection(OutboxOptions.SectionName));
 
-        services.AddDbContext<InfraDbContext>((sp, builder) =>
-            builder.UseNexoraNpgsql(sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<DatabaseOptions>>().Value.App));
+        services.AddUnitOfWork();
+        services.AddModuleDbContext<InfraDbContext>(o => new InfraDbContext(o));
         services.AddSingleton<SystemDbContextFactory>();
         services.AddScoped<IOutbox, EfOutbox>();
         services.AddSingleton<OutboxProcessor>();
