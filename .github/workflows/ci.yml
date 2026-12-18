@@ -47,6 +47,10 @@ jobs:
       - name: Integration tests (PostgreSQL 18 via Testcontainers; migrations from scratch; OpenAPI contract)
         run: dotnet test --project tests/Nexora.IntegrationTests -c Release --no-build --report-xunit-trx --results-directory ${{ github.workspace }}/backend/TestResults
       - name: Build migrations bundle
+        # The bundle is restored for the runner's RID (linux-x64), which the RID-less lock files
+        # cannot satisfy in locked mode (NU1004). Dependencies were already verified in locked mode above.
+        env:
+          CI: "false"
         run: |
           dotnet tool restore
           dotnet ef migrations bundle --project src/Nexora.Migrations --configuration Release --output ../artifacts/efbundle --force
